@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SignDesk · Sign language help desk</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<header>
+  <div class="brand"><strong>SignDesk</strong><span>ASL to text help desk</span></div>
+  <label>Desk at <select id="venue"><option value="hotel">Hotel reception</option><option value="hospital">Hospital</option><option value="bank">Bank</option></select></label>
+  <button id="newVisitor" class="quiet">New visitor</button>
+</header>
+<main>
+  <section class="visitor" aria-label="Visitor">
+    <div class="bar">
+      <div class="tabs" role="tablist">
+        <button id="modeWords" class="on">Word signs</button>
+        <button id="modeSpell">Spell A–Z</button>
+      </div>
+      <label>Signing hand <select id="hand"><option value="right">Right</option><option value="left">Left</option></select></label>
+    </div>
+    <div class="stage">
+      <video id="video" playsinline muted></video>
+      <canvas id="overlay"></canvas>
+      <div id="status" class="status">Camera is off</div>
+      <button id="start" class="primary start">Start camera</button>
+      <div id="reply" class="reply" hidden><p id="replyText"></p><button id="replyClose">OK</button></div>
+    </div>
+    <div class="result" aria-live="polite">
+      <div id="current" class="current">–</div>
+      <div class="meter"><i id="meter"></i></div>
+      <div id="hint" class="hint">Start the camera to begin.</div>
+      <div id="suggest" class="chips"></div>
+    </div>
+    <button id="hold" class="hold">Hold to sign (or hold Space)</button>
+    <div class="composer">
+      <div id="tokens" class="tokens"></div>
+      <p id="sentence" class="sentence">Your sentence appears here.</p>
+      <div class="actions">
+        <button id="space">Finish word</button>
+        <button id="del">Delete</button>
+        <button id="clear">Clear</button>
+        <button id="speak">Speak</button>
+        <button id="send" class="primary">Send to desk</button>
+      </div>
+    </div>
+  </section>
+  <aside aria-label="Staff">
+    <h2>Conversation</h2>
+    <ol id="log" class="log"></ol>
+    <h2>Staff reply</h2>
+    <div id="quick" class="chips"></div>
+    <form id="replyForm"><input id="staffText" placeholder="Type a reply to show the visitor" autocomplete="off"><button class="primary">Show</button></form>
+    <label class="check"><input type="checkbox" id="aloud"> Read visitor messages aloud</label>
+    <details>
+      <summary>Signs this desk understands</summary>
+      <p id="wordList"></p>
+      <p><b>Words:</b> raise your hands, make one sign, then lower your hands out of view. Keep face and shoulders visible.</p>
+      <p><b>Letters:</b> hold each letter still for a moment. Lower your hand to end a word. To repeat a letter, shift your hand sideways and hold again.</p>
+      <p><b>HELP</b> (experimental): fist with thumb up on your flat palm, lift both. <b>STOP</b>: flat hand chops down onto your other flat palm. <b>COME</b>: both index fingers up, then pull them toward you.</p>
+      <p><b>J and Z</b> (experimental): make the I or index-finger shape, draw the letter straight away, then stop.</p>
+    </details>
+    <p class="privacy">Video stays in this browser. Only hand, face and body point positions go to the program on this computer, and nothing is saved.</p>
+  </aside>
+</main>
+<script src="/static/vendor/holistic/holistic.js"></script>
+<script src="/static/vendor/hands/hands.js"></script>
+<script src="/static/vendor/drawing/drawing_utils.js"></script>
+<script src="/static/app.js"></script>
+</body>
+</html>
